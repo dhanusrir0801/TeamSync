@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TeamSync — Team Availability Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Top Navigation & Dashboard Header -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-block">
+        <div class="brand-logo" aria-label="TeamSync">
+          <span class="logo-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </span>
+          <div>
+            <span class="brand-title">TeamSync</span>
+            <p class="brand-subtitle">Team Availability Dashboard</p>
+          </div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="mobile-menu-toggle"
+        id="mobile-menu-toggle"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
+        <a href="#dashboard" class="nav-link active">Dashboard</a>
+        <a href="#team-members" class="nav-link">Team Members</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+
+      <div class="header-meta">
+        <div class="current-date-pill" id="current-date" aria-label="Current Date">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span id="current-date-text">Loading date...</span>
+        </div>
+
+        <div class="profile-chip" title="Workspace Lead">
+          <img
+            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80"
+            alt="Maya Lin profile avatar"
+            class="profile-avatar"
+          />
+          <div class="profile-info">
+            <span class="profile-name">Maya Lin</span>
+            <span class="profile-role">Ops Lead</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <!-- Statistics Section -->
+    <section id="dashboard" class="stats-section" aria-label="Team Availability Statistics">
+      <div class="section-heading-row">
+        <div>
+          <span class="section-kicker">Real-Time Roster</span>
+          <h1 class="page-title">Team Availability Overview</h1>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card stat-total">
+          <div class="stat-icon-wrap icon-indigo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <div class="stat-content">
+            <span class="stat-label">Total Team Members</span>
+            <span class="stat-value" id="stat-total">0</span>
+          </div>
+        </article>
+
+        <article class="stat-card stat-available">
+          <div class="stat-icon-wrap icon-green" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+          </div>
+          <div class="stat-content">
+            <span class="stat-label">Available Members</span>
+            <span class="stat-value" id="stat-available">0</span>
+          </div>
+        </article>
+
+        <article class="stat-card stat-unavailable">
+          <div class="stat-icon-wrap icon-slate" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="8" y1="12" x2="16" y2="12" />
+            </svg>
+          </div>
+          <div class="stat-content">
+            <span class="stat-label">Unavailable Members</span>
+            <span class="stat-value" id="stat-unavailable">0</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Controls & Team Member Cards Section -->
+    <section id="team-members" class="members-section" aria-label="Team Members">
+      <div class="toolbar-card">
+        <div class="search-box">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search by member name or role..."
+            aria-label="Search members by name or role"
+          />
+        </div>
+
+        <div class="toolbar-right">
+          <div class="filter-group" role="group" aria-label="Filter by availability">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="available">Available</button>
+            <button type="button" class="filter-btn" data-filter="unavailable">Unavailable</button>
+          </div>
+
+          <button type="button" class="refresh-btn" id="refresh-btn" aria-label="Refresh team members">
+            <svg id="refresh-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10" />
+              <polyline points="1 20 1 14 7 14" />
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+            </svg>
+            <span>Refresh</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Loading Indicator -->
+      <div id="loading-banner" class="loading-banner hidden" role="status">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Syncing team availability from server...</span>
+      </div>
+
+      <!-- Error Banner -->
+      <div id="error-banner" class="error-banner hidden" role="alert">
+        <span id="error-banner-message">Unable to load team members.</span>
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </div>
+        <h2>No matching team members</h2>
+        <p>Try adjusting your search keyword or switching the availability filter.</p>
+        <button type="button" class="reset-filters-btn" id="reset-filters-btn">Reset Filters</button>
+      </div>
+
+      <!-- Team Member Cards Grid -->
+      <div id="members-grid" class="members-grid"></div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section" aria-label="About TeamSync">
+      <div class="about-card">
+        <div>
+          <span class="section-kicker">About TeamSync</span>
+          <h2>Clarity for Distributed &amp; Hybrid Teams</h2>
+          <p class="about-text">
+            TeamSync gives leads and teammates a single source of truth for real-time availability. Every status change is persisted directly in SQLite via Flask APIs so your team stays aligned across sessions and shifts.
+          </p>
+        </div>
+        <div class="about-badges">
+          <div class="about-badge-item">
+            <strong>SQLite Persistence</strong>
+            <span>Instant durability across page reloads &amp; restarts</span>
+          </div>
+          <div class="about-badge-item">
+            <strong>Server-Verified Toggles</strong>
+            <span>UI updates &amp; automatic rollback on network errors</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
